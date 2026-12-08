@@ -84,10 +84,9 @@ const versB64 = (o) => btoa(String.fromCharCode(...o)).replace(/\+/g, '-').repla
 const depuisB64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
 const flux = async (octets, transfo) => new Uint8Array(await new Response(new Blob([octets]).stream().pipeThrough(transfo)).arrayBuffer());
 
+export const versLien = async (o) => versB64(await flux(new TextEncoder().encode(JSON.stringify(o)), new CompressionStream('gzip'))); // aussi : liste de cadeaux
 async function preparerLien() {
-  const donnees = await (await fetch('/api/libre/instantane')).json();
-  const gz = await flux(new TextEncoder().encode(JSON.stringify(donnees)), new CompressionStream('gzip'));
-  return `${location.origin}/#/voir/${versB64(gz)}`;
+  return `${location.origin}/#/voir/${await versLien(await (await fetch('/api/libre/instantane')).json())}`;
 }
 export async function lireLien(code) {
   const json = await flux(depuisB64(code), new DecompressionStream('gzip'));

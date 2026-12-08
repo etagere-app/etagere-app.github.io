@@ -8,6 +8,7 @@ import { vueAjouter } from './vues/ajouter.js';
 import { vuePile } from './vues/pile.js';
 import { vuePrets } from './vues/prets.js';
 import { vueBilan } from './vues/bilan.js';
+import { vueCadeaux } from './vues/cadeaux.js';
 import { ouvrirScanner } from './scan.js';
 import { activerNotifications } from './notifications.js';
 import { completerFiches } from './vues/serie.js';
@@ -26,6 +27,7 @@ const ROUTES = [
   [/^#\/pile$/, () => vuePile()],
   [/^#\/prets$/, () => vuePrets()],
   [/^#\/bilan$/, () => vueBilan()],
+  [/^#\/cadeaux$/, () => vueCadeaux({ libre: LIBRE || !!session?.libre, recharger: afficher })],
   [/^#\/voir\/([A-Za-z0-9_-]+)$/, (m) => vueVoir(m[1], () => { history.replaceState(null, '', '#/'); afficher(); })],
   [/^/, () => vueBibliotheque()],
 ];
@@ -133,6 +135,7 @@ function ouvrirMenu() {
     el('a.bouton.discret', { href: '#/pile', texte: T.pile, onclick: fermer }),
     el('a.bouton.discret', { href: '#/prets', texte: T.prets, onclick: fermer }),
     el('a.bouton.discret', { href: '#/bilan', texte: T.bilan, onclick: fermer }),
+    el('a.bouton.discret', { href: '#/cadeaux', texte: T.cadeaux, onclick: fermer }),
     el('button.bouton.discret', { texte: T.verifier, onclick: () => { fermer(); verifier(); } }),
     el('button.bouton.discret', { texte: T.completerTout, onclick: () => { fermer(); completerTout(); } }),
     libre ? '' : el('a.bouton.discret', { href: '/api/export', download: 'etagere.json', texte: T.exporter }),
