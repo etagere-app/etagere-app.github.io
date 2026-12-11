@@ -9,6 +9,7 @@ import { vuePile } from './vues/pile.js';
 import { vuePrets } from './vues/prets.js';
 import { vueBilan } from './vues/bilan.js';
 import { vueCadeaux } from './vues/cadeaux.js';
+import { definirProprietaires } from './proprietaires.js';
 import { ouvrirScanner } from './scan.js';
 import { activerNotifications } from './notifications.js';
 import { completerFiches } from './vues/serie.js';
@@ -57,6 +58,7 @@ async function afficher() {
     // (perso) hors ligne : /api/session ne répond pas → on continue avec les données en cache, en lecture seule (18/11)
     if (!session) session = await api('session').catch((x) => { if (x instanceof ErreurReseau) return { horsLigne: true }; throw x; });
     if (session.ok === false) throw new NonConnecte();
+    definirProprietaires(session.proprietaires);
     const h = location.hash || '#/';
     const [re, vue] = ROUTES.find(([r]) => r.test(h));
     const contenu = await vue(h.match(re));

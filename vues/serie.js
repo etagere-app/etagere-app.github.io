@@ -2,7 +2,8 @@
 // Un toucher coche ou décoche, ou ouvre la fiche du tome (choix mémorisé sur l'appareil).
 import { T } from '../textes.js';
 import { api, el, icone, teinte, couverture, objetLivre, message, erreur, dateCourte } from '../commun.js';
-import { ouvrirTome, photographierCouverture } from './tome.js';
+import { deuxProprietaires } from '../proprietaires.js';
+import { ouvrirTome,photographierCouverture } from './tome.js';
 import { lireSaisons, versLocal, aDesSaisons, libelleTome, nomSaison } from '../saisons.js';
 
 const lireMode = () => { try { return localStorage.getItem('etagere-mode-tome') || 'cocher'; } catch { return 'cocher'; } };
@@ -110,6 +111,18 @@ function formulaire(serie, rafraichir) {
   return f;
 }
 
+// Case « À Franck » (11/12) : changement immédiat, remis comme avant si l'enregistrement échoue ; rien sans deux propriétaires
+function caseProprietaire(serie) {
+  const noms = deuxProprietaires();
+  if (!noms) return '';
+  const c = el('input', { type: 'checkbox', checked: serie.proprietaire === 1, onchange: async () => {
+    const voulu = c.checked;
+    try { await api(`series/${serie.id}`, { method: 'PATCH', corps: { proprietaire: voulu } }); serie.proprietaire = voulu ? 1 : 0; message(T.proprioA(noms[voulu ? 1 : 0])); }
+    catch (x) { c.checked = !voulu; erreur(x); }
+  } });
+  return el('label.case.proprio-case', {}, c, el('span', { texte: T.proprioA(noms[1]) }));
+}
+
 // 18/11 : « Supprimer la série » à part, au bout de la rangée des actions (2e toucher pour confirmer)
 function boutonSupprimer(serie) {
   let confirme = false;
@@ -209,7 +222,7 @@ export async function vueSerie(id) {
     el('p.meta', { texte: [T.types[serie.type], serie.editeur, T.statuts[serie.statut]].filter(Boolean).join(' · ') }),
     serie.auteur ? el('p.meta', { texte: serie.auteur }) : '',
     serie.public || serie.genres ? el('p.etiquettes', {}, ...[T.publics[serie.public], ...String(serie.genres || '').split('|')].map((g) => g?.trim()).filter(Boolean).map((g) => el('span', { texte: g }))) : '',
-    stats)), serie.titre);
+    stats, caseProprietaire(serie))), serie.titre);
   const legende = el('p.legende', {}, el('span.l-possede', { texte: T.lPossede }), el('span.l-non-lu', { texte: T.lNonLu }), el('span.l-manque', { texte: T.lManque }), el('span.l-avenir', { texte: T.lAvenir }));
   teinte(legende, serie.titre);
   const actions = el('div.actions', {},

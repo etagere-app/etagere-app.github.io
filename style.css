@@ -402,3 +402,10 @@ body.public { padding-bottom: 0; }
 .resa .bouton { margin-top: 0; }
 .instantane { border-color: var(--or); color: var(--papier); font-size: .92rem; }
 .page-cadeaux .cadeau-corps { align-items: center; }
+
+/* Deux propriétaires (11/12/2026) : pastille d'initiale sur la couverture du 2e, case de la fiche (cible 44 px), filtre */
+.proprio { position: absolute; top: 8px; left: 8px; z-index: 2; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--encre); color: var(--or); border: 1.5px solid var(--or); font: 700 .8rem/1 var(--serif); }
+.proprio-case { min-height: 44px; margin: 8px 0 0; }
+.proprio-case input { width: 24px; height: 24px; }
+.proprietaires { margin-top: 8px; }
+.proprietaires .puce { min-height: 44px; }

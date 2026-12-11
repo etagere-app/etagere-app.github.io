@@ -10,6 +10,7 @@ export const T = {
   scanner: 'Scanner',
   menu: 'Menu', aide: 'Comment ça marche',
   rechercher: 'Rechercher une série',
+  proprioA: (n) => `À ${n}`, proprioFiltre: 'Propriétaire', proprioPlace: (n) => `appartient à ${n}`,
   tout: 'Tout', aAcheter: 'À acheter', tomesParus: (n) => `${n} tome${n > 1 ? 's' : ''} paru${n > 1 ? 's' : ''}`,
   envie: 'Envie de commencer', aideEnvie: 'Pas encore achetée : elle va dans « À acheter », sans aucun tome coché. Elle passe dans ta collection dès ton 1er tome.',
   envieNotee: (t) => `${t} : ajoutée à « À acheter »`, envieCase: 'Envie de commencer (pas encore achetée)',
